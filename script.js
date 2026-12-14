@@ -462,9 +462,53 @@
     schedule();
   });
 
+  /* Touch: moss blooms under the finger while it touches the rock -------- */
+  const TOUCH_RADIUS = Math.min(190, Math.max(120, rock.clientWidth * 0.38));
+  const TOUCH_LIFT = 36; // keep the bloom slightly above the fingertip so the finger doesn't hide it
+  let touchId = null;
+  let touchStart = null;
+  let moved = false;
+
+  const touchTarget = (e) => {
+    const rect = rock.getBoundingClientRect();
+    state.tx = e.clientX - rect.left;
+    state.ty = e.clientY - rect.top - TOUCH_LIFT;
+  };
+
+  rock.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || state.touchOpen) return;
+    touchId = e.pointerId;
+    touchStart = { x: e.clientX, y: e.clientY };
+    moved = false;
+    state.hasPointer = false;
+    touchTarget(e);
+    if (state.r < EPS) { state.x = state.tx; state.y = state.ty; }
+    state.tr = TOUCH_RADIUS;
+    playVideo();
+    schedule();
+  });
+
+  rock.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== touchId || state.touchOpen) return;
+    if (Math.hypot(e.clientX - touchStart.x, e.clientY - touchStart.y) > 10) moved = true;
+    touchTarget(e);
+    schedule();
+  });
+
+  const endTouch = (e) => {
+    if (e.pointerId !== touchId) return;
+    touchId = null;
+    if (state.touchOpen) return;
+    // A plain tap is handled by the click handler below (full reveal); otherwise fade out
+    if (moved || e.type === 'pointercancel') { state.tr = 0; schedule(); }
+  };
+  rock.addEventListener('pointerup', endTouch);
+  rock.addEventListener('pointercancel', endTouch);
+
   /* Touch: tap toggles full reveal --------------------------------------- */
   rock.addEventListener('click', (e) => {
     if (canHover.matches) return;
+    if (moved) { moved = false; return; }
     const rect = rock.getBoundingClientRect();
     const px = e.clientX - rect.left;
     const py = e.clientY - rect.top;

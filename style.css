@@ -373,6 +373,8 @@ img, video { display: block; max-width: 100%; }
   width: 100%;
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y; /* vertical swipes still scroll the page, holding/dragging sideways paints moss */
+  -webkit-touch-callout: none;
   /* Feather the edges so the asset's near-black backdrop melts into #000 */
   -webkit-mask-image:
     linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
@@ -1509,9 +1511,11 @@ img, video { display: block; max-width: 100%; }
   }
 
   .stage {
-    width: 95vw;
+    width: 100vw;
     margin-top: calc(var(--title-size) * -0.2);
   }
+  /* Taller, more square rock on phones so there is room to touch */
+  .rock { aspect-ratio: 4 / 3; }
 
   .hero__note {
     position: static;
