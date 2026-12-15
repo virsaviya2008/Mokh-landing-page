@@ -207,18 +207,10 @@
      Live tour: play the background video only while it's on screen
      ------------------------------------------------------------------------ */
   const tourVideo = document.getElementById('tourVideo');
-  const isSmall = window.matchMedia('(max-width: 768px)').matches;
 
   if (tourVideo && supportsIO) {
     const tourObserver = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !reducedMotion.matches) {
-        if (!tourVideo.getAttribute('src')) {
-          tourVideo.src = isSmall ? tourVideo.dataset.srcM : tourVideo.dataset.src;
-          tourVideo.addEventListener('error', () => {
-            if (!tourVideo.src.endsWith(tourVideo.dataset.src)) { tourVideo.src = tourVideo.dataset.src; tourVideo.load(); tourVideo.play().catch(() => {}); }
-          }, { once: true });
-          tourVideo.load();
-        }
         const p = tourVideo.play();
         if (p && p.catch) p.catch(() => {});
       } else {
@@ -424,41 +416,16 @@
     rafId: 0,
   };
 
-  // The moss video is loaded lazily: after the page has painted (or on the first touch / hover),
-  // and the light version is used on phones, so the first screen opens fast.
-  let videoStarted = false;
+  // Warm up the video: force buffering and decode the first frame so the first hover is instant
+  video.load();
   const warmUp = () => {
     const p = video.play();
     if (p && p.then) p.then(() => { if (state.tr === 0) video.pause(); }).catch(() => {});
   };
-  const loadVideo = () => {
-    if (videoStarted) return;
-    videoStarted = true;
-    video.src = isSmall ? video.dataset.srcM : video.dataset.src;
-    // If the light phone version is missing on the server, fall back to the full video
-    video.addEventListener('error', () => {
-      if (!video.src.endsWith(video.dataset.src)) {
-        video.src = video.dataset.src;
-        video.load();
-        if (state.tr > 0) playVideo();
-        else video.addEventListener('loadeddata', warmUp, { once: true });
-      }
-    }, { once: true });
-    video.load();
-    if (video.readyState >= 2) warmUp();
-    else video.addEventListener('loadeddata', warmUp, { once: true });
-  };
-  const saveData = navigator.connection && navigator.connection.saveData;
-  const whenIdle = () => (window.requestIdleCallback ? requestIdleCallback(loadVideo, { timeout: 2500 }) : setTimeout(loadVideo, 1500));
-  if (!saveData) {
-    if (document.readyState === 'complete') whenIdle();
-    else window.addEventListener('load', whenIdle, { once: true });
-  }
-  rock.addEventListener('pointerdown', loadVideo, { once: true });
-  rock.addEventListener('pointerenter', loadVideo, { once: true });
+  if (video.readyState >= 2) warmUp();
+  else video.addEventListener('loadeddata', warmUp, { once: true });
 
   const playVideo = () => {
-    loadVideo();
     const p = video.play();
     if (p && p.catch) p.catch(() => {});
   };

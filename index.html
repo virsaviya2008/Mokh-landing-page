@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,400;1,500&family=Geologica:wght@300..600&display=swap" rel="stylesheet">
 
-  <link rel="preload" as="image" imagesrcset="assets/rock-640.webp 640w, assets/rock-1280.webp 1280w, assets/rock-1920.webp 1920w, assets/rock.webp 3840w" imagesizes="(max-width: 768px) 133vw, 75vw" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="preload" href="assets/rock.webp" as="image">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -59,8 +59,8 @@
       <div class="stage reveal reveal--scale" style="--d: 3">
         <div class="stage__float">
           <div class="rock" id="rock">
-            <img class="rock__layer rock__img" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='assets/rock.webp'" src="assets/rock-1280.webp" srcset="assets/rock-640.webp 640w, assets/rock-1280.webp 1280w, assets/rock-1920.webp 1920w, assets/rock.webp 3840w" sizes="(max-width: 768px) 133vw, 75vw" alt="Голый серый камень, парящий в темноте" width="3840" height="2160" decoding="async" fetchpriority="high">
-            <video class="rock__layer rock__video" id="rockVideo" data-src="assets/stones-rock-video.mp4" data-src-m="assets/stones-rock-video-m.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+            <img class="rock__layer rock__img" src="assets/rock.webp" alt="Голый серый камень, парящий в темноте" width="3840" height="2160" decoding="async" fetchpriority="high">
+            <video class="rock__layer rock__video" id="rockVideo" src="assets/stones-rock-video.mp4" muted playsinline loop preload="auto" aria-hidden="true"></video>
             <span class="rock__glow" aria-hidden="true"></span>
           </div>
         </div>
@@ -281,7 +281,7 @@
     <section class="section tour" id="tour" data-nav-section="tour" data-era="Опора" data-from="50" data-to="62" data-label="Группы">
       <div class="container">
         <div class="tour__panel sr">
-          <video class="tour__video" id="tourVideo" data-src="assets/stones-rock-video.mp4" data-src-m="assets/stones-rock-video-m.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <video class="tour__video" id="tourVideo" src="assets/stones-rock-video.mp4" muted playsinline loop preload="metadata" aria-hidden="true"></video>
           <div class="tour__shade" aria-hidden="true"></div>
 
           <div class="tour__content">
@@ -584,6 +584,6 @@
 <template id="info-g2"><h2 class="info__title">IT и вечные дедлайны</h2><p class="detail__meta">с Ильёй Гречко · <span data-fill="date"></span> · <span data-fill="seats"></span></p><h3 class="detail__sub">О группе</h3><p class="muted">Группа для тех, кто работает в IT: перегрузка, аврал, невозможность отключиться. Учимся выставлять границы и возвращать выходные.</p><h3 class="detail__sub">Как проходит</h3><ul class="check"><li>Раз в неделю, до десяти человек, около полутора часов онлайн</li><li>Камеру можно не включать и ничего не говорить</li><li>Участвовать можно под любым именем</li></ul><a class="btn btn--earth info__more" href="groups.html">Записаться на странице групп</a></template>
 <template id="info-g3"><h2 class="info__title">Врачи и учителя</h2><p class="detail__meta">с Верой Остапенко · <span data-fill="date"></span> · <span data-fill="seats"></span></p><h3 class="detail__sub">О группе</h3><p class="muted">Группа для тех, кто много лет заботится о других: эмоциональное истощение, ответственность за чужие судьбы. Ищем, где взять силы самому.</p><h3 class="detail__sub">Как проходит</h3><ul class="check"><li>Раз в неделю, до десяти человек, около полутора часов онлайн</li><li>Камеру можно не включать и ничего не говорить</li><li>Участвовать можно под любым именем</li></ul><a class="btn btn--earth info__more" href="groups.html">Записаться на странице групп</a></template>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
