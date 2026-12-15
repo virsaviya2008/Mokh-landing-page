@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стадии выгорания — Мох</title>
+  <meta name="description" content="Пять стадий выгорания простыми словами: от перегрева до пустоты — и что помогает на каждой.">
+  <meta name="theme-color" content="#000000">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,400;1,500&family=Geologica:wght@300..600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="geology" style="--depth: 0.55">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="header reveal" style="--d: 0">
+    <a class="logo" href="index.html" aria-label="Мох — на главную">
+      <svg class="logo__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+      </svg>
+      <span class="logo__text">Мох</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="program.html" data-nav="course">Программа</a></li>
+        <li><a class="nav__link" href="practices.html" data-nav="guides">Практики</a></li>
+        <li><a class="nav__link is-active" href="stages.html" data-nav="geology" aria-current="true">Стадии</a></li>
+        <li><a class="nav__link" href="groups.html" data-nav="tour">Группы</a></li>
+        <li><a class="nav__link" href="plans.html" data-nav="plans">Цены</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--light" href="plans.html">Попробовать</a>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow sr">Стадии</p>
+        <h1 class="h2 page-hero__title sr" style="--d: 1"><em>Где вы</em> сейчас?</h1>
+        <p class="lead muted sr" style="--d: 2">Выгорание не случается за один день — оно копится. Найдите свою стадию: чем раньше заметить, тем короче дорога обратно.</p>
+        
+      </div>
+    </section>
+    <section class="section section--tight">
+      <div class="container">
+        <ol class="strata strata--page" aria-label="Стадии выгорания">
+          <li class="stratum sr is-open" style="--c: #4c5a33; --d: 0" id="s1">
+            <button class="stratum__head" type="button" aria-expanded="true">
+              <span class="stratum__age">Стадия 1</span>
+              <span class="stratum__name">Перегрев</span>
+              <span class="stratum__icon" aria-hidden="true"></span>
+            </button>
+            <div class="stratum__body"><p>Работаете много и с удовольствием, берёте лишнее, отдыхать некогда — и вроде бы не нужно. Самая коварная стадия: со стороны она выглядит как успех.</p><p class="stage-help"><strong>Что помогает:</strong> Заметить, что отдых перестал быть нужным. Вернуть хотя бы один выходной без задач.</p></div>
+          </li>
+          <li class="stratum sr" style="--c: #414b2e; --d: 1" id="s2">
+            <button class="stratum__head" type="button" aria-expanded="false">
+              <span class="stratum__age">Стадия 2</span>
+              <span class="stratum__name">Застой</span>
+              <span class="stratum__icon" aria-hidden="true"></span>
+            </button>
+            <div class="stratum__body"><p>Задачи те же, а радости меньше. Выходных стало не хватать, кофе — тоже. В голове всё чаще: «Потерплю до отпуска».</p><p class="stage-help"><strong>Что помогает:</strong> Не ждать отпуска. Сократить нагрузку на 10–20% и вернуть регулярный сон.</p></div>
+          </li>
+          <li class="stratum sr" style="--c: #373c29; --d: 2" id="s3">
+            <button class="stratum__head" type="button" aria-expanded="false">
+              <span class="stratum__age">Стадия 3</span>
+              <span class="stratum__name">Раздражение</span>
+              <span class="stratum__icon" aria-hidden="true"></span>
+            </button>
+            <div class="stratum__body"><p>Злят коллеги, близкие, звук уведомлений. Сон хуже, болит голова или спина. Отпуск помогает дня на три.</p><p class="stage-help"><strong>Что помогает:</strong> Практики границ и тела, разговор с руководителем, группа поддержки.</p></div>
+          </li>
+          <li class="stratum sr" style="--c: #2e3025; --d: 3" id="s4">
+            <button class="stratum__head" type="button" aria-expanded="false">
+              <span class="stratum__age">Стадия 4</span>
+              <span class="stratum__name">Апатия</span>
+              <span class="stratum__icon" aria-hidden="true"></span>
+            </button>
+            <div class="stratum__body"><p>Всё равно. Делаете только необходимое и на автомате. То, что раньше радовало, больше не трогает.</p><p class="stage-help"><strong>Что помогает:</strong> Очень маленькие шаги, поддержка психолога, снижение требований к себе.</p></div>
+          </li>
+          <li class="stratum sr" style="--c: #232320; --d: 4" id="s5">
+            <button class="stratum__head" type="button" aria-expanded="false">
+              <span class="stratum__age">Стадия 5</span>
+              <span class="stratum__name">Пустота</span>
+              <span class="stratum__icon" aria-hidden="true"></span>
+            </button>
+            <div class="stratum__body"><p>Тяжело встать утром, сил нет даже на отдых. Здесь одной программы мало — нужен врач или психотерапевт. Это не слабость и не стыдно, и мы поможем найти специалиста.</p><p class="stage-help"><strong>Что помогает:</strong> Обратиться к врачу или психотерапевту. Мы подскажем, как найти специалиста.</p></div>
+          </li>
+        </ol>
+        <p class="note muted sr">Если вам совсем плохо, не откладывайте: обратитесь к врачу или психотерапевту. Сервис не является медицинской помощью.</p>
+      </div>
+    </section>
+    <section class="section cta cta--page">
+      <div class="container cta__inner">
+        <h2 class="h2 sr">Нашли свою стадию?</h2>
+        <p class="lead muted sr" style="--d: 1">Подберём формат: самостоятельная программа или группа с психологом.</p>
+        <div class="cta__actions sr" style="--d: 2">
+          <a class="btn btn--earth btn--lg" href="start.html?plan=sprout">Начать бесплатно</a>
+          <a class="btn btn--ghost btn--lg" href="groups.html">Группы с психологом</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo" href="index.html" aria-label="Мох — наверх">
+            <svg class="logo__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+            </svg>
+            <span class="logo__text">Мох</span>
+          </a>
+          <p class="muted">Медленное восстановление после выгорания.</p>
+        </div>
+
+        <nav class="footer__cols" aria-label="Нижнее меню">
+          <div>
+            <p class="footer__title">Программа</p>
+            <ul>
+              <li><a href="program.html">Как устроена</a></li>
+              <li><a href="practices.html">Практики</a></li>
+              <li><a href="stages.html">Стадии</a></li>
+              <li><a href="groups.html">Группы</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer__title">О нас</p>
+            <ul>
+              <li><a href="about.html">О проекте</a></li>
+              <li><a href="about.html#team">Психологи</a></li>
+              <li><a href="plans.html">Цены</a></li>
+              <li><a href="contacts.html">Связаться</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer__title">Мы в сети</p>
+            <ul>
+              <li><a href="https://t.me/virsaviya_web" target="_blank" rel="noopener">Telegram</a></li>
+              <li><a href="contacts.html#social">ВКонтакте</a></li>
+              <li><a href="contacts.html#social">YouTube</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <form class="newsletter" id="newsletter" novalidate>
+          <label class="footer__title" for="email">Воскресное письмо</label>
+          <p class="muted">Одно спокойное письмо в неделю. Без мотивационных цитат.</p>
+          <div class="newsletter__row">
+            <input id="email" name="email" type="email" placeholder="ваша@почта.ru" autocomplete="email" required>
+            <button class="btn btn--light" type="submit">Подписаться</button>
+          </div>
+          <p class="newsletter__msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <a class="footer__wordmark" href="index.html" aria-label="Мох — на главную">Мох</a>
+
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> Мох. Растём медленно. Сервис не является медицинской помощью.</p>
+        <p><a href="privacy.html">Конфиденциальность</a> · <a href="terms.html">Условия</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -82,7 +82,7 @@
   navList.prepend(indicator);
   nav.classList.add('has-indicator');
 
-  let activeKey = 'course';
+  let activeKey = document.body.dataset.page || 'course';
 
   const moveIndicator = (instant) => {
     const link = navLinks.find((l) => l.dataset.nav === activeKey);
@@ -240,6 +240,13 @@
     });
   }
 
+  // start.html?plan=moss highlights the chosen plan
+  const wanted = new URLSearchParams(location.search).get('plan');
+  if (wanted) {
+    const picked = document.querySelector(`[data-plan="${wanted}"]`);
+    if (picked) picked.classList.add('is-picked');
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
@@ -337,6 +344,55 @@
     window.addEventListener('load', () => { measure(); update(false); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   }
+
+
+  /* ------------------------------------------------------------------------
+     Instant info card: arrows / cards open details in place, no page load
+     ------------------------------------------------------------------------ */
+  (() => {
+    if (!document.querySelector('[data-info]')) return;
+    const box = document.createElement('div');
+    box.className = 'info';
+    box.hidden = true;
+    box.innerHTML = '<div class="info__backdrop"></div><div class="info__card" role="dialog" aria-modal="true" tabindex="-1"><button class="info__close" type="button" aria-label="Закрыть">&times;</button><div class="info__body"></div></div>';
+    document.body.appendChild(box);
+    const card = box.querySelector('.info__card');
+    const body = box.querySelector('.info__body');
+    let lastFocus = null;
+
+    const close = () => {
+      box.classList.remove('is-open');
+      document.documentElement.classList.remove('info-lock');
+      setTimeout(() => { box.hidden = true; }, 160);
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    };
+
+    const open = (id, trigger) => {
+      const tpl = document.getElementById('info-' + id);
+      if (!tpl) return false;
+      body.innerHTML = '';
+      body.appendChild(tpl.content.cloneNode(true));
+      const row = trigger.closest('li');
+      body.querySelectorAll('[data-fill]').forEach((el) => {
+        const src = row && row.querySelector(el.dataset.fill === 'date' ? '.tour__date' : '.tour__seats');
+        el.textContent = src ? src.textContent : '';
+      });
+      lastFocus = trigger;
+      box.hidden = false;
+      document.documentElement.classList.add('info-lock');
+      card.scrollTop = 0;
+      requestAnimationFrame(() => { box.classList.add('is-open'); card.focus({ preventScroll: true }); });
+      return true;
+    };
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      const t = e.target.closest('[data-info]');
+      if (t && open(t.dataset.info, t)) { e.preventDefault(); return; }
+      if (e.target.closest('.info__close') || e.target.classList.contains('info__backdrop')) close();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+  })();
 
   /* ------------------------------------------------------------------------
      Rock "flashlight" reveal
@@ -466,6 +522,7 @@
   const TOUCH_RADIUS = Math.min(190, Math.max(120, rock.clientWidth * 0.38));
   const TOUCH_LIFT = 36; // keep the bloom slightly above the fingertip so the finger doesn't hide it
   let touchId = null;
+  let fadeTimer = 0;
   let touchStart = null;
   let moved = false;
 
@@ -477,6 +534,7 @@
 
   rock.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' || state.touchOpen) return;
+    clearTimeout(fadeTimer);
     touchId = e.pointerId;
     touchStart = { x: e.clientX, y: e.clientY };
     moved = false;
@@ -500,7 +558,11 @@
     touchId = null;
     if (state.touchOpen) return;
     // A plain tap is handled by the click handler below (full reveal); otherwise fade out
-    if (moved || e.type === 'pointercancel') { state.tr = 0; schedule(); }
+    // Let the moss linger for a moment after the finger leaves, then fade it
+    if (moved || e.type === 'pointercancel') {
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => { state.tr = 0; schedule(); }, 700);
+    }
   };
   rock.addEventListener('pointerup', endTouch);
   rock.addEventListener('pointercancel', endTouch);
