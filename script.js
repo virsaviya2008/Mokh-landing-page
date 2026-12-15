@@ -214,6 +214,9 @@
       if (entry.isIntersecting && !reducedMotion.matches) {
         if (!tourVideo.getAttribute('src')) {
           tourVideo.src = isSmall ? tourVideo.dataset.srcM : tourVideo.dataset.src;
+          tourVideo.addEventListener('error', () => {
+            if (!tourVideo.src.endsWith(tourVideo.dataset.src)) { tourVideo.src = tourVideo.dataset.src; tourVideo.load(); tourVideo.play().catch(() => {}); }
+          }, { once: true });
           tourVideo.load();
         }
         const p = tourVideo.play();
@@ -432,6 +435,15 @@
     if (videoStarted) return;
     videoStarted = true;
     video.src = isSmall ? video.dataset.srcM : video.dataset.src;
+    // If the light phone version is missing on the server, fall back to the full video
+    video.addEventListener('error', () => {
+      if (!video.src.endsWith(video.dataset.src)) {
+        video.src = video.dataset.src;
+        video.load();
+        if (state.tr > 0) playVideo();
+        else video.addEventListener('loadeddata', warmUp, { once: true });
+      }
+    }, { once: true });
     video.load();
     if (video.readyState >= 2) warmUp();
     else video.addEventListener('loadeddata', warmUp, { once: true });
